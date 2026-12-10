@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>How much of a hand-tracking score is the model?</title>
+<style>
+:root { --bg:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e6e6e6; --s1:#257de0; --card:#f6f6f6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#383838; --s1:#338ced; --card:#232323; } }
+body { background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif; margin:0; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+h1 { font-size:28px; line-height:1.2; margin:0 0 8px; } h2 { font-size:20px; margin:40px 0 8px; }
+.sub { color:var(--ink2); margin:0 0 24px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:24px 0; }
+.tile { background:var(--card); border-radius:8px; padding:14px 16px; }
+.tile b { display:block; font-size:30px; font-variant-numeric:tabular-nums; } .tile span { color:var(--ink2); font-size:14px; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin:12px 0; } table.narrow { width:auto; min-width:360px; }
+th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--grid); vertical-align:top; }
+th { color:var(--ink2); font-weight:600; } .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.note { color:var(--ink2); }
+svg { width:100%; height:auto; overflow:visible; } .grid { stroke:var(--grid); stroke-width:1; } .base { stroke:var(--ink2); stroke-width:1; }
+.axis { fill:var(--ink2); font-size:12px; } .lbl { fill:var(--ink); font-size:12px; font-weight:600; }
+.line { fill:none; stroke:var(--s1); stroke-width:2; } .dot { fill:var(--s1); stroke:var(--bg); stroke-width:2; }
+.hit { fill:transparent; cursor:pointer; }
+#tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--bg); font-size:13px; padding:4px 8px; border-radius:4px; display:none; }
+code { font-size:14px; } footer { color:var(--ink2); font-size:13px; margin-top:48px; }
+</style></head><body><main>
+<h1>How much of a hand-tracking score is the model?</h1>
+<p class=sub>Floors, ceilings and a timing check for the EgoHome benchmark's hand-box and hand-action tasks.
+Every prediction below is built from the annotations alone (no video, no model) and scored with the benchmark's own scorer.</p>
+
+<div class=tiles>
+<div class=tile><b>0.885</b><span>best possible hand-box score for a model that looks once per second</span></div>
+<div class=tile><b>0.854</b><span>perfect boxes at 4 fps, but stamped 0.25 s late</span></div>
+<div class=tile><b>0.249</b><span>a fixed dot that never looks at the video</span></div>
+</div>
+
+<h2>1. The ceiling depends on how often you look</h2>
+<p>The hand-box score asks: for each annotated frame (30 per second), does the center of the predicted box land inside the true hand box?
+A model that samples fewer frames gets its boxes joined by straight lines in between. So even perfect boxes lose points when hands move between samples.
+I gave the scorer the <i>true</i> boxes, sampled at different rates.</p>
+<svg viewBox='0 0 640 300' role=img aria-label='Best possible hand-box score by sampling rate'><line class=grid x1=56 x2=616 y1=256.0 y2=256.0 /><text class=axis x=48 y=260.0 text-anchor=end>0.5</text><line class=grid x1=56 x2=616 y1=208.8 y2=208.8 /><text class=axis x=48 y=212.8 text-anchor=end>0.6</text><line class=grid x1=56 x2=616 y1=161.6 y2=161.6 /><text class=axis x=48 y=165.6 text-anchor=end>0.7</text><line class=grid x1=56 x2=616 y1=114.4 y2=114.4 /><text class=axis x=48 y=118.4 text-anchor=end>0.8</text><line class=grid x1=56 x2=616 y1=67.2 y2=67.2 /><text class=axis x=48 y=71.2 text-anchor=end>0.9</text><line class=grid x1=56 x2=616 y1=20.0 y2=20.0 /><text class=axis x=48 y=24.0 text-anchor=end>1.0</text><line class=base x1=56 x2=616 y1=256 y2=256 /><text class=axis x=56.0 y=276 text-anchor=middle>0.25</text><text class=axis x=149.3 y=276 text-anchor=middle>0.5</text><text class=axis x=242.7 y=276 text-anchor=middle>1</text><text class=axis x=336.0 y=276 text-anchor=middle>2</text><text class=axis x=429.3 y=276 text-anchor=middle>4</text><text class=axis x=522.7 y=276 text-anchor=middle>8</text><text class=axis x=616.0 y=276 text-anchor=middle>30</text><text class=axis x=336.0 y=294 text-anchor=middle>frames looked at per second (fps)</text><path class=line d='M56.0,191.7 L149.3,134.5 L242.7,74.3 L336.0,34.0 L429.3,21.7 L522.7,20.4 L616.0,20.0' /><g class=pt data-tip='Looks 0.25 times a second: 0.636'><circle class=hit cx=56.0 cy=191.7 r=14 /><circle class=dot cx=56.0 cy=191.7 r=5 /></g><g class=pt data-tip='Looks 0.5 times a second: 0.757'><circle class=hit cx=149.3 cy=134.5 r=14 /><circle class=dot cx=149.3 cy=134.5 r=5 /></g><g class=pt data-tip='Looks 1 times a second: 0.885'><circle class=hit cx=242.7 cy=74.3 r=14 /><circle class=dot cx=242.7 cy=74.3 r=5 /></g><g class=pt data-tip='Looks 2 times a second: 0.970'><circle class=hit cx=336.0 cy=34.0 r=14 /><circle class=dot cx=336.0 cy=34.0 r=5 /></g><g class=pt data-tip='Looks 4 times a second: 0.996'><circle class=hit cx=429.3 cy=21.7 r=14 /><circle class=dot cx=429.3 cy=21.7 r=5 /></g><g class=pt data-tip='Looks 8 times a second: 0.999'><circle class=hit cx=522.7 cy=20.4 r=14 /><circle class=dot cx=522.7 cy=20.4 r=5 /></g><g class=pt data-tip='Looks 30 times a second: 1.000'><circle class=hit cx=616.0 cy=20.0 r=14 /><circle class=dot cx=616.0 cy=20.0 r=5 /></g><text class=lbl x=56.0 y=179.7 text-anchor=middle>0.636</text><text class=lbl x=242.7 y=62.3 text-anchor=middle>0.885</text><text class=lbl x=429.3 y=9.7 text-anchor=middle>0.996</text></svg>
+<p>At 1 fps the best possible score is 0.885. At 4 fps it is 0.996. Hands in household chores move fast enough that one look per second misses
+about one frame in nine, even with perfect boxes.</p>
+<table><thead><tr><th>Prediction</th><th class=num>Score</th><th class=num>95% interval</th><th>How it was made</th></tr></thead><tbody><tr><td>Perfect boxes, sampled at 0.25 fps</td><td class=num>0.636</td><td class=num>0.595 to 0.672</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 0.5 fps</td><td class=num>0.757</td><td class=num>0.718 to 0.788</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 1 fps</td><td class=num>0.885</td><td class=num>0.854 to 0.906</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 2 fps</td><td class=num>0.970</td><td class=num>0.956 to 0.980</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 4 fps</td><td class=num>0.996</td><td class=num>0.994 to 0.998</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 8 fps</td><td class=num>0.999</td><td class=num>0.999 to 1.000</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr><tr><td>Perfect boxes, sampled at 30 fps</td><td class=num>1.000</td><td class=num>1.000 to 1.000</td><td class=note>gold boxes at each sample time, scorer interpolates between them</td></tr></tbody></table>
+
+<h2>2. Being a quarter-second late costs more than looking 4x less often</h2>
+<p>Next I kept the boxes perfect and sampled at 4 fps, but moved every timestamp. A 0.25 s timing error scores 0.854,
+which is <b>lower than perfect boxes at 1 fps (0.885)</b>. On this metric, when a model says something happened matters as much as where.</p>
+<table><thead><tr><th>Prediction</th><th class=num>Score</th><th class=num>95% interval</th><th>How it was made</th></tr></thead><tbody><tr><td>Perfect boxes at 4 fps, stamped +0.125 s</td><td class=num>0.955</td><td class=num>0.938 to 0.967</td><td class=note>gold boxes with every timestamp moved by the shift</td></tr><tr><td>Perfect boxes at 4 fps, stamped +0.25 s</td><td class=num>0.854</td><td class=num>0.818 to 0.881</td><td class=note>gold boxes with every timestamp moved by the shift</td></tr><tr><td>Perfect boxes at 4 fps, stamped +0.5 s</td><td class=num>0.699</td><td class=num>0.653 to 0.734</td><td class=note>gold boxes with every timestamp moved by the shift</td></tr><tr><td>Perfect boxes at 4 fps, stamped -0.25 s</td><td class=num>0.856</td><td class=num>0.821 to 0.879</td><td class=note>gold boxes with every timestamp moved by the shift</td></tr><tr><td>Perfect boxes at 1 fps, stamped +0.5 s</td><td class=num>0.749</td><td class=num>0.705 to 0.780</td><td class=note>gold boxes with every timestamp moved by the shift</td></tr></tbody></table>
+
+<h2>3. The floor: guessing without looking</h2>
+<p>The simplest possible "model" puts each hand at one fixed spot for the whole clip. I chose the spot from the other 45 source videos
+(leave-one-video-out), so no clip helps pick its own guess. Box size doesn't matter, because the metric only checks the center.</p>
+<table><thead><tr><th>Prediction</th><th class=num>Score</th><th class=num>95% interval</th><th>How it was made</th></tr></thead><tbody><tr><td>Blind: one fixed point per hand (best spot, other videos)</td><td class=num>0.225</td><td class=num>0.181 to 0.263</td><td class=note>never looks at the video; point chosen on the other 45 videos</td></tr><tr><td>Blind: one fixed point per hand (median center, other videos)</td><td class=num>0.249</td><td class=num>0.209 to 0.285</td><td class=note>never looks at the video; median box center on the other 45 videos</td></tr></tbody></table>
+<p>For hand actions, the blind guess is "both hands are holding something, the whole time", because "hold" is the most common verb
+(19% of annotated time). It scores 0.173. Even knowing exactly when each hand is busy only lifts a constant guess a little,
+so this task can't be gamed with timing alone.</p>
+<table><thead><tr><th>Prediction</th><th class=num>Score</th><th class=num>95% interval</th><th>How it was made</th></tr></thead><tbody><tr><td>Blind: both hands &#x27;hold&#x27; for the whole clip (verb from other videos)</td><td class=num>0.173</td><td class=num>0.139 to 0.217</td><td class=note>never looks at the video; most common verb (by time) on the other 45 videos</td></tr><tr><td>Knows when each hand acts, always guesses &#x27;hold&#x27;</td><td class=num>0.192</td><td class=num>0.156 to 0.242</td><td class=note>gold segment timing, one constant verb</td></tr><tr><td>Knows when each hand acts, labels shuffled within the clip (5 seeds)</td><td class=num>0.226</td><td class=num>0.199 to 0.265</td><td class=note>gold timing, the clip&#x27;s own verbs in random order</td></tr></tbody></table>
+
+<h2>4. Using these numbers</h2>
+<p>The dataset card lists published scores for several systems at 1, 4 and 8 fps. The fair comparison for each one is the ceiling at its own sampling rate
+(section 1), not 1.0, and the floor (section 3), not 0. A 1 fps system can't score above about 0.885 on hand boxes, however good its boxes are.</p>
+
+<h2>Method</h2>
+<ul>
+<li>Data: 137 clips from 46 source videos (1.99 hours), 417,912 hand-box frames. Annotations only; no video was downloaded.</li>
+<li>Scoring: the benchmark's own <code>egohome.evaluate</code>, mean of per-clip scores. Hand actions are scored on Ego4D verb classes, so no LLM judge is needed.</li>
+<li>95% intervals: bootstrap over source videos (2000 resamples), because clips from the same video aren't independent.</li>
+<li>Not covered: subtasks and hand captions. Those need an LLM judge and an API key.</li>
+</ul>
+<footer>Data: EgoHome-2h, CC BY-NC 4.0. All numbers were computed by the code in this repository.</footer>
+</main><div id=tip></div>
+<script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.pt').forEach(g=>{
+  g.addEventListener('mousemove',e=>{tip.textContent=g.dataset.tip;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-28)+'px';});
+  g.addEventListener('mouseleave',()=>tip.style.display='none');
+});
+</script></body></html>

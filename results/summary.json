@@ -1,0 +1,247 @@
+{
+  "results": {
+    "hand_boxes": [
+      {
+        "name": "Perfect boxes, sampled at 0.25 fps",
+        "kind": "oracle",
+        "score": 0.636216656818693,
+        "ci95": [
+          0.5954038421999799,
+          0.6724775532070155
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 0.5 fps",
+        "kind": "oracle",
+        "score": 0.7574006475210644,
+        "ci95": [
+          0.7175883311152209,
+          0.7882169085247994
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 1 fps",
+        "kind": "oracle",
+        "score": 0.8848976846110659,
+        "ci95": [
+          0.8540941233989913,
+          0.9058169630094611
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 2 fps",
+        "kind": "oracle",
+        "score": 0.9704448110889136,
+        "ci95": [
+          0.9560379735193724,
+          0.9800430540042315
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 4 fps",
+        "kind": "oracle",
+        "score": 0.9964779131228103,
+        "ci95": [
+          0.9942115312236415,
+          0.9980562362108223
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 8 fps",
+        "kind": "oracle",
+        "score": 0.999258027903858,
+        "ci95": [
+          0.9986569696990795,
+          0.9996383046553188
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes, sampled at 30 fps",
+        "kind": "oracle",
+        "score": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "note": "gold boxes at each sample time, scorer interpolates between them"
+      },
+      {
+        "name": "Perfect boxes at 4 fps, stamped +0.125 s",
+        "kind": "timing",
+        "score": 0.9553571104192422,
+        "ci95": [
+          0.9384032979200394,
+          0.9673188160151259
+        ],
+        "note": "gold boxes with every timestamp moved by the shift"
+      },
+      {
+        "name": "Perfect boxes at 4 fps, stamped +0.25 s",
+        "kind": "timing",
+        "score": 0.8541556448287602,
+        "ci95": [
+          0.8175423749027818,
+          0.880514877504239
+        ],
+        "note": "gold boxes with every timestamp moved by the shift"
+      },
+      {
+        "name": "Perfect boxes at 4 fps, stamped +0.5 s",
+        "kind": "timing",
+        "score": 0.6991867228499591,
+        "ci95": [
+          0.6527735065614971,
+          0.7335656215031104
+        ],
+        "note": "gold boxes with every timestamp moved by the shift"
+      },
+      {
+        "name": "Perfect boxes at 4 fps, stamped -0.25 s",
+        "kind": "timing",
+        "score": 0.8555617612822116,
+        "ci95": [
+          0.8208177633701286,
+          0.8785376046457907
+        ],
+        "note": "gold boxes with every timestamp moved by the shift"
+      },
+      {
+        "name": "Perfect boxes at 1 fps, stamped +0.5 s",
+        "kind": "timing",
+        "score": 0.7493261104924064,
+        "ci95": [
+          0.7048138958651043,
+          0.7803904765106409
+        ],
+        "note": "gold boxes with every timestamp moved by the shift"
+      },
+      {
+        "name": "Blind: one fixed point per hand (best spot, other videos)",
+        "kind": "blind",
+        "score": 0.22503085083651928,
+        "ci95": [
+          0.18085541654042378,
+          0.2633802788454417
+        ],
+        "note": "never looks at the video; point chosen on the other 45 videos"
+      },
+      {
+        "name": "Blind: one fixed point per hand (median center, other videos)",
+        "kind": "blind",
+        "score": 0.24936958267154974,
+        "ci95": [
+          0.20873411941816974,
+          0.2850126963852941
+        ],
+        "note": "never looks at the video; median box center on the other 45 videos"
+      }
+    ],
+    "hand_actions": [
+      {
+        "name": "Blind: both hands 'hold' for the whole clip (verb from other videos)",
+        "kind": "blind",
+        "score": 0.1734002926786176,
+        "ci95": [
+          0.13920562025798167,
+          0.21742010335392964
+        ],
+        "note": "never looks at the video; most common verb (by time) on the other 45 videos"
+      },
+      {
+        "name": "Knows when each hand acts, always guesses 'hold'",
+        "kind": "oracle",
+        "score": 0.19237928886486666,
+        "ci95": [
+          0.1556617075788494,
+          0.24209306528788005
+        ],
+        "note": "gold segment timing, one constant verb"
+      },
+      {
+        "name": "Knows when each hand acts, labels shuffled within the clip (5 seeds)",
+        "kind": "oracle",
+        "score": 0.22588494665376574,
+        "ci95": [
+          0.19922455187822274,
+          0.2651482657468747
+        ],
+        "note": "gold timing, the clip's own verbs in random order"
+      }
+    ]
+  },
+  "facts": {
+    "clips": 137,
+    "source_videos": 46,
+    "hours": 1.992361111111112,
+    "hand_box_frames": 417912,
+    "lovo_verbs": [
+      "hold_(support,_grip,_grasp)"
+    ],
+    "top_verbs_share_of_time": [
+      [
+        "hold_(support,_grip,_grasp)",
+        0.18973133323901653
+      ],
+      [
+        "clean_(sweep,_scrub,_mop,_dust)",
+        0.13184046635451988
+      ],
+      [
+        "fold",
+        0.09629233858223062
+      ],
+      [
+        "arrange_(straighten,_sort,_distribute,_align)",
+        0.06547187254258767
+      ],
+      [
+        "put_(place,_leave,_drop)",
+        0.060218161812012574
+      ]
+    ],
+    "best_fixed_point_all_videos": {
+      "left": [
+        443.0,
+        603.0
+      ],
+      "right": [
+        650.0,
+        626.0
+      ]
+    },
+    "lovo_best_points_range": {
+      "left": [
+        [
+          407.0,
+          470.0
+        ],
+        [
+          594.0,
+          614.0
+        ]
+      ],
+      "right": [
+        [
+          584.0,
+          655.0
+        ],
+        [
+          588.0,
+          639.0
+        ]
+      ]
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "unit": "source video",
+      "seed": 0
+    },
+    "runtime_sec": 84.0
+  }
+}

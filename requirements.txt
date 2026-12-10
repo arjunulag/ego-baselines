@@ -1,0 +1,3 @@
+numpy==2.2.6
+pytest==9.2.0
+egohome @ git+https://github.com/perceptron-ai-inc/egohome_public_release@48d05096cdde852662a019c4c1b2b09b56076ad1

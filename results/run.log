@@ -1,0 +1,86 @@
+hand_boxes   Perfect boxes, sampled at 0.25 fps                      0.636  [0.595, 0.672]
+hand_boxes   Perfect boxes, sampled at 0.5 fps                       0.757  [0.718, 0.788]
+hand_boxes   Perfect boxes, sampled at 1 fps                         0.885  [0.854, 0.906]
+hand_boxes   Perfect boxes, sampled at 2 fps                         0.970  [0.956, 0.980]
+hand_boxes   Perfect boxes, sampled at 4 fps                         0.996  [0.994, 0.998]
+hand_boxes   Perfect boxes, sampled at 8 fps                         0.999  [0.999, 1.000]
+hand_boxes   Perfect boxes, sampled at 30 fps                        1.000  [1.000, 1.000]
+hand_boxes   Perfect boxes at 4 fps, stamped +0.125 s                0.955  [0.938, 0.967]
+hand_boxes   Perfect boxes at 4 fps, stamped +0.25 s                 0.854  [0.818, 0.881]
+hand_boxes   Perfect boxes at 4 fps, stamped +0.5 s                  0.699  [0.653, 0.734]
+hand_boxes   Perfect boxes at 4 fps, stamped -0.25 s                 0.856  [0.821, 0.879]
+hand_boxes   Perfect boxes at 1 fps, stamped +0.5 s                  0.749  [0.705, 0.780]
+hand_boxes   Blind: one fixed point per hand (best spot, other videos) 0.225  [0.181, 0.263]
+hand_boxes   Blind: one fixed point per hand (median center, other videos) 0.249  [0.209, 0.285]
+hand_actions Blind: both hands 'hold' for the whole clip (verb from other videos) 0.173  [0.139, 0.217]
+hand_actions Knows when each hand acts, always guesses 'hold'        0.192  [0.156, 0.242]
+hand_actions Knows when each hand acts, labels shuffled within the clip (5 seeds) 0.226  [0.199, 0.265]
+{
+  "clips": 137,
+  "source_videos": 46,
+  "hours": 1.992361111111112,
+  "hand_box_frames": 417912,
+  "lovo_verbs": [
+    "hold_(support,_grip,_grasp)"
+  ],
+  "top_verbs_share_of_time": [
+    [
+      "hold_(support,_grip,_grasp)",
+      0.18973133323901653
+    ],
+    [
+      "clean_(sweep,_scrub,_mop,_dust)",
+      0.13184046635451988
+    ],
+    [
+      "fold",
+      0.09629233858223062
+    ],
+    [
+      "arrange_(straighten,_sort,_distribute,_align)",
+      0.06547187254258767
+    ],
+    [
+      "put_(place,_leave,_drop)",
+      0.060218161812012574
+    ]
+  ],
+  "best_fixed_point_all_videos": {
+    "left": [
+      443.0,
+      603.0
+    ],
+    "right": [
+      650.0,
+      626.0
+    ]
+  },
+  "lovo_best_points_range": {
+    "left": [
+      [
+        407.0,
+        470.0
+      ],
+      [
+        594.0,
+        614.0
+      ]
+    ],
+    "right": [
+      [
+        584.0,
+        655.0
+      ],
+      [
+        588.0,
+        639.0
+      ]
+    ]
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "source video",
+    "seed": 0
+  },
+  "runtime_sec": 84.0
+}
