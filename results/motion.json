@@ -1,0 +1,8 @@
+{
+  "lag_frames": 8,
+  "lag_sec": 0.26666666666666666,
+  "pairs": 411766,
+  "median_horizontal_move_in_box_widths": 0.12482167750338316,
+  "share_moving_more_than_one_box_width": 0.02195907384291078,
+  "share_where_old_center_is_outside_new_box": 0.15249680643860833
+}

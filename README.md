@@ -78,6 +78,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/fetch_data.py
 .venv/Scripts/python -m pytest                              # 12 tests
 .venv/Scripts/python scripts/run_all.py                     # writes results/
+.venv/Scripts/python scripts/motion_check.py                # writes results/motion.json
 .venv/Scripts/python scripts/report.py                      # writes site/index.html
 ```
 
